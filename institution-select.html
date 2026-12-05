@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Institution — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .inst-list { display: grid; gap: 10px; margin-bottom: 20px; }
+  .inst-option {
+    display: flex; justify-content: space-between; align-items: center;
+    width: 100%; text-align: left; padding: 14px 16px; border: 1.5px solid var(--line);
+    border-radius: 10px; background: var(--cream); font-family: 'Nunito', sans-serif;
+    font-weight: 700; font-size: 0.95rem; color: var(--ink);
+  }
+  .inst-option:hover { border-color: var(--gold); }
+  .inst-option span.arrow { color: var(--gold); font-weight: 800; }
+  .divider { text-align: center; color: var(--ink-soft); font-size: 0.85rem; margin: 18px 0; }
+</style>
+</head>
+<body>
+
+<div class="card" id="loadingCard">
+  <p class="hint" style="margin-top:0;">Loading...</p>
+</div>
+
+<div class="card" id="mainCard" style="display:none;">
+  <div class="brand-row">
+    <div class="logo-badge">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 14 L58 24 L32 34 L6 24 Z" fill="#f8f6ef"/>
+        <circle cx="54" cy="24" r="4" fill="#c89b2c"/>
+      </svg>
+    </div>
+    <div class="brand-text">80's Online <span>Science Tutorial</span></div>
+  </div>
+
+  <h2 style="font-size:1.15rem; margin-bottom:6px;">What's your institution?</h2>
+  <p class="hint" style="margin-top:0; margin-bottom:20px; text-align:left;">Select from the list below to see tutorials available for you.</p>
+
+  <div class="inst-list" id="instList">
+    <!-- populated by JS -->
+  </div>
+  <p class="hint" id="noneYet" style="display:none;">No institutions are set up yet — check back soon, or request yours below.</p>
+
+  <div class="divider">— or —</div>
+
+  <form id="requestForm">
+    <div class="field">
+      <label for="requestedName">Can't find your institution?</label>
+      <input type="text" id="requestedName" placeholder="Type your institution's name">
+    </div>
+    <button class="btn-outline" type="submit" id="requestSubmit">Request This Institution</button>
+    <div class="message" id="requestMessage"></div>
+  </form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, collection, query, where, getDocs, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const loadingCard = document.getElementById("loadingCard");
+  const mainCard = document.getElementById("mainCard");
+  const instList = document.getElementById("instList");
+  const noneYet = document.getElementById("noneYet");
+  const requestForm = document.getElementById("requestForm");
+  const requestMsg = document.getElementById("requestMessage");
+
+  let currentUser = null;
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = "auth.html";
+      return;
+    }
+    currentUser = user;
+
+    let profile = null;
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      profile = snap.exists() ? snap.data() : null;
+    } catch (err) {
+      console.error(err);
+    }
+
+    if (!profile || !profile.name) {
+      window.location.href = "onboarding.html";
+      return;
+    }
+    if (profile.institutionId) {
+      // Already picked an institution — go straight to dashboard
+      window.location.href = "dashboard.html";
+      return;
+    }
+
+    await loadInstitutions();
+    loadingCard.style.display = "none";
+    mainCard.style.display = "block";
+  });
+
+  async function loadInstitutions() {
+    try {
+      const q = query(collection(db, "institutions"), where("active", "==", true));
+      const snaps = await getDocs(q);
+
+      if (snaps.empty) {
+        noneYet.style.display = "block";
+        return;
+      }
+
+      snaps.forEach((snap) => {
+        const data = snap.data();
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "inst-option";
+        btn.innerHTML = `<span>${data.name}</span><span class="arrow">›</span>`;
+        btn.addEventListener("click", () => selectInstitution(snap.id, data.name));
+        instList.appendChild(btn);
+      });
+    } catch (err) {
+      console.error(err);
+      noneYet.textContent = "Couldn't load institutions — please check your connection.";
+      noneYet.style.display = "block";
+    }
+  }
+
+  async function selectInstitution(institutionId, institutionName) {
+    try {
+      await setDoc(doc(db, "users", currentUser.uid), {
+        institutionId,
+        institutionName
+      }, { merge: true });
+      window.location.href = "dashboard.html";
+    } catch (err) {
+      console.error(err);
+      alert("Couldn't save your institution — please check your connection and try again.");
+    }
+  }
+
+  requestForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("requestedName").value.trim();
+    if (!name) return;
+
+    const btn = document.getElementById("requestSubmit");
+    btn.disabled = true;
+    btn.textContent = "Submitting...";
+
+    try {
+      await setDoc(doc(db, "users", currentUser.uid), {
+        institutionRequested: name,
+        institutionRequestedAt: serverTimestamp()
+      }, { merge: true });
+      window.location.href = "dashboard.html";
+    } catch (err) {
+      console.error(err);
+      requestMsg.textContent = "Couldn't submit your request — please check your connection and try again.";
+      requestMsg.className = "message show error";
+      btn.disabled = false;
+      btn.textContent = "Request This Institution";
+    }
+  });
+</script>
+
+</body>
+</html>

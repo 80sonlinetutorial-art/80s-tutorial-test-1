@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Details — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card" id="loadingCard">
+  <p class="hint" style="margin-top:0;">Loading...</p>
+</div>
+
+<div class="card" id="formCard" style="display:none;">
+  <div class="brand-row">
+    <div class="logo-badge">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 14 L58 24 L32 34 L6 24 Z" fill="#f8f6ef"/>
+        <circle cx="54" cy="24" r="4" fill="#c89b2c"/>
+      </svg>
+    </div>
+    <div class="brand-text">80's Online <span>Science Tutorial</span></div>
+  </div>
+
+  <h2 style="font-size:1.15rem; margin-bottom:6px;">Tell us a bit about you</h2>
+  <p class="hint" style="margin-top:0; margin-bottom:20px; text-align:left;">Just a few quick details before we show your institution's tutorials.</p>
+
+  <form id="profileForm">
+    <div class="field">
+      <label for="fullName">Full name</label>
+      <input type="text" id="fullName" required autocomplete="name" placeholder="e.g. Ebenezer Afen">
+    </div>
+    <div class="field">
+      <label for="level">Level</label>
+      <select id="level" required>
+        <option value="" disabled selected>Select your level</option>
+        <option value="100 Level">100 Level</option>
+        <option value="200 Level">200 Level</option>
+        <option value="300 Level">300 Level</option>
+        <option value="400 Level">400 Level</option>
+        <option value="500 Level">500 Level</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="department">Department</label>
+      <input type="text" id="department" required placeholder="e.g. Medicine and Surgery">
+    </div>
+    <button class="btn-primary" type="submit" id="profileSubmit">Continue</button>
+    <div class="message" id="profileMessage"></div>
+  </form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const loadingCard = document.getElementById("loadingCard");
+  const formCard = document.getElementById("formCard");
+  const form = document.getElementById("profileForm");
+  const msgEl = document.getElementById("profileMessage");
+  const submitBtn = document.getElementById("profileSubmit");
+
+  let currentUser = null;
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = "auth.html";
+      return;
+    }
+    currentUser = user;
+
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (snap.exists() && snap.data().name) {
+        // Profile already complete — skip straight to dashboard
+        window.location.href = "institution-select.html";
+        return;
+      }
+    } catch (err) {
+      console.error(err);
+      // If the read fails (e.g. rules not set up yet), still let them fill the form
+    }
+
+    loadingCard.style.display = "none";
+    formCard.style.display = "block";
+  });
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("fullName").value.trim();
+    const level = document.getElementById("level").value;
+    const department = document.getElementById("department").value.trim();
+
+    msgEl.className = "message";
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Saving...";
+
+    try {
+      await setDoc(doc(db, "users", currentUser.uid), {
+        name,
+        level,
+        department,
+        email: currentUser.email,
+        role: "student",
+        createdAt: serverTimestamp()
+      }, { merge: true });
+
+      window.location.href = "institution-select.html";
+    } catch (err) {
+      console.error(err);
+      msgEl.textContent = "Couldn't save your details — please check your connection and try again.";
+      msgEl.className = "message show error";
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Continue";
+    }
+  });
+</script>
+
+</body>
+</html>
