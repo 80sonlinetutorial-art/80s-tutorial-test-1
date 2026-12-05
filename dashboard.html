@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card" style="max-width:520px; text-align:center;">
+  <div class="brand-row" style="justify-content:center;">
+    <div class="logo-badge">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 14 L58 24 L32 34 L6 24 Z" fill="#f8f6ef"/>
+        <circle cx="54" cy="24" r="4" fill="#c89b2c"/>
+      </svg>
+    </div>
+    <div class="brand-text">80's Online <span>Science Tutorial</span></div>
+  </div>
+
+  <h2 style="font-size:1.3rem; margin-bottom:10px;">You're logged in 🎉</h2>
+  <p style="color:var(--ink-soft); margin-bottom:4px;">Signed in as:</p>
+  <p id="userEmail" style="font-weight:800; color:var(--navy); margin-bottom:24px;">—</p>
+
+  <p class="hint" style="margin-bottom:20px;">
+    This is a placeholder. The next build step adds: your name, level and department form,
+    then institution selection, then your institution's actual tutorial services here.
+  </p>
+
+  <button class="btn-outline" id="signOutBtn" type="button">Sign Out</button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  onAuthStateChanged(auth, (user) => {
+    if (!user) {
+      window.location.href = "auth.html";
+    } else {
+      document.getElementById("userEmail").textContent = user.email;
+    }
+  });
+
+  document.getElementById("signOutBtn").addEventListener("click", async () => {
+    await signOut(auth);
+    window.location.href = "auth.html";
+  });
+</script>
+
+</body>
+</html>

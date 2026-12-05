@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>80's Online Science Tutorial — UNIBEN 100 Level Bootcamp</title>
+<script>
+  try {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-anim');
+    }
+  } catch (e) {}
+</script>
+<noscript><style>.nav-links{display:flex !important;} .hamburger{display:none !important;}</style></noscript>
+<meta name="description" content="80's Online Science Tutorial (University of Benin) runs the First Class Bootcamp — live tutorials for 100 level science freshers covering CHM101, MTH101, PHY101, BIO101, GST111/112 and CSC101. Register on WhatsApp.">
+<meta property="og:title" content="80's Online Science Tutorial — First Class Bootcamp">
+<meta property="og:description" content="Live 100 level tutorials for UNIBEN science freshers: CHM101, MTH101, PHY101, BIO101, GST111/112, CSC101. Simplifying Academic Works.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0b1f3a;
+    --navy-deep: #071527;
+    --gold: #c89b2c;
+    --gold-soft: #e3c272;
+    --cream: #f8f6ef;
+    --paper: #f8f6ef;
+    --white: #ffffff;
+    --ink: #1a2232;
+    --ink-soft: #4a5468;
+    --line: rgba(11, 31, 58, 0.12);
+    --card-bg: #ffffff;
+    --cream-panel: linear-gradient(160deg, #fdf6e3 0%, #f3dfa0 100%);
+    --red: #c23b3b;
+    --shadow: 0 10px 30px rgba(11, 31, 58, 0.08);
+  }
+
+  html[data-theme="dark"] {
+    --paper: #0e1626;
+    --cream: #0e1626;
+    --white: #121c30;
+    --ink: #eef1f6;
+    --ink-soft: #aab3c5;
+    --line: rgba(228, 196, 118, 0.16);
+    --card-bg: #121c30;
+    --cream-panel: linear-gradient(160deg, #2a2412 0%, #3a3116 100%);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Nunito', system-ui, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Baloo 2', sans-serif;
+    color: inherit;
+    margin: 0;
+    line-height: 1.1;
+    font-weight: 700;
+  }
+
+  a { color: inherit; }
+  button { font-family: inherit; cursor: pointer; }
+
+  a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible {
+    outline: 3px solid var(--gold-soft);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 28px; position: relative; }
+
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+  }
+
+  /* ---------- Reveal on scroll ----------
+     Visible by default (works with JS off or blocked).
+     Only pre-hidden when the early head script confirms JS + motion support. */
+  .reveal { opacity: 1; transform: none; transition: opacity 0.6s ease, transform 0.6s ease; }
+  html.js-anim .reveal { opacity: 0; transform: translateY(24px); }
+  html.js-anim .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Decorative academic background motifs ---------- */
+  .bg-motif { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+  .bg-motif svg { position: absolute; }
+
+  section { position: relative; padding: 84px 0; z-index: 1; }
+  section > .wrap { z-index: 2; }
+
+  /* ---------- Nav ---------- */
+
+  header.site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--navy);
+    border-bottom: 1px solid rgba(228, 196, 118, 0.2);
+  }
+
+  .nav-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 12px; padding-bottom: 12px; gap: 16px;
+  }
+
+  .brand-block { display: flex; align-items: center; gap: 12px; }
+
+  .logo-badge {
+    width: 48px; height: 48px; border-radius: 50%; background: #f6f2e8;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .brand-text { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.1rem; color: #f6f2e8; line-height: 1.15; }
+  .brand-text span { color: var(--gold-soft); }
+  .brand-sub { font-family: 'Nunito', sans-serif; font-weight: 600; font-size: 0.68rem; color: #aab3c5; letter-spacing: 0.02em; }
+
+  .nav-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; align-items: center; }
+  .nav-links a { color: #d9deea; text-decoration: none; font-size: 0.92rem; font-weight: 600; }
+  .nav-links a:hover { color: var(--gold-soft); }
+
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+
+  .theme-toggle {
+    background: rgba(246,242,232,0.1); border: 1px solid rgba(246,242,232,0.25);
+    color: #f6f2e8; width: 38px; height: 38px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-size: 1rem;
+  }
+  .theme-toggle:hover { background: rgba(246,242,232,0.2); }
+
+  .nav-cta {
+    display: inline-flex; align-items: center; background: var(--gold); color: var(--navy-deep);
+    font-weight: 800; font-family: 'Baloo 2', sans-serif; font-size: 0.88rem;
+    padding: 10px 18px; border-radius: 999px; text-decoration: none; white-space: nowrap; border: none;
+  }
+  .nav-cta:hover { background: var(--gold-soft); }
+
+  .hamburger {
+    display: none; background: none; border: none; color: #f6f2e8;
+    width: 38px; height: 38px; padding: 0; align-items: center; justify-content: center;
+  }
+  .hamburger span, .hamburger::before, .hamburger::after { display: none; }
+  .hamburger svg { width: 24px; height: 24px; }
+
+  .mobile-menu {
+    display: none; flex-direction: column; gap: 4px; background: var(--navy-deep);
+    padding: 10px 28px 18px; border-top: 1px solid rgba(228,196,118,0.15);
+  }
+  .mobile-menu a {
+    color: #d9deea; text-decoration: none; padding: 12px 4px; font-weight: 600;
+    border-bottom: 1px solid rgba(228,196,118,0.08);
+  }
+  .mobile-menu.open { display: flex; }
+
+  @media (max-width: 880px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #f6f2e8; padding: 70px 0 60px;
+  }
+
+  .hero .wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+  @media (max-width: 880px) { .hero .wrap { grid-template-columns: 1fr; } }
+
+  .hero-eyebrow { color: var(--gold-soft); font-weight: 700; font-size: 0.92rem; margin-bottom: 14px; }
+  .hero h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: 0.005em; max-width: 16ch; }
+  .hero h2.sub { font-size: clamp(1.15rem, 2.6vw, 1.6rem); color: var(--gold-soft); margin-top: 10px; font-weight: 600; }
+  .hero p.lede { margin-top: 18px; font-size: 1.05rem; color: #c6cedd; max-width: 50ch; }
+
+  .hero-actions { margin-top: 28px; display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary, .btn-secondary {
+    font-family: 'Baloo 2', sans-serif; font-size: 0.98rem; padding: 14px 26px;
+    border-radius: 999px; text-decoration: none; display: inline-block; border: none;
+    transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+  .btn-primary { background: var(--gold); color: var(--navy-deep); font-weight: 800; }
+  .btn-primary:hover { background: var(--gold-soft); transform: translateY(-2px); }
+  .btn-secondary { border: 1.5px solid rgba(246,242,232,0.35); color: #f6f2e8; font-weight: 700; background: transparent; }
+  .btn-secondary:hover { border-color: var(--gold-soft); color: var(--gold-soft); transform: translateY(-2px); }
+
+  .hero-figure { position: relative; display: flex; align-items: center; justify-content: center; min-height: 320px; }
+  .hero-figure svg { width: 100%; max-width: 300px; height: auto; position: relative; z-index: 2; }
+
+  .float-card {
+    position: absolute; background: var(--card-bg); color: var(--ink);
+    border-radius: 12px; padding: 10px 16px; box-shadow: var(--shadow);
+    font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.82rem;
+    display: flex; align-items: center; gap: 8px; z-index: 3;
+    animation: floaty 4.5s ease-in-out infinite;
+  }
+  .float-card .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); flex-shrink: 0; }
+  .float-card.c1 { top: 4%; left: -4%; animation-delay: 0s; }
+  .float-card.c2 { top: 14%; right: -8%; animation-delay: 0.6s; }
+  .float-card.c3 { bottom: 18%; left: -10%; animation-delay: 1.2s; }
+  .float-card.c4 { bottom: 2%; right: -2%; animation-delay: 1.8s; }
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+  @media (max-width: 880px) { .float-card { display: none; } }
+
+  .hero-pills { margin-top: 40px; display: flex; gap: 14px; flex-wrap: wrap; }
+  .pill { border: 1px solid rgba(246,242,232,0.18); border-radius: 10px; padding: 14px 18px; min-width: 140px; }
+  .pill b { display: block; font-family: 'Baloo 2', sans-serif; font-size: 1.25rem; color: var(--gold-soft); }
+  .pill span { font-size: 0.8rem; color: #c6cedd; }
+
+  /* ---------- Section shared ---------- */
+
+  .section-head { max-width: 58ch; margin-bottom: 42px; }
+  .section-head .kicker { color: var(--gold); font-weight: 800; font-family: 'Baloo 2', sans-serif; font-size: 0.92rem; margin-bottom: 8px; }
+  .section-head h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .section-head p { margin-top: 12px; color: var(--ink-soft); font-size: 1.02rem; }
+  .section-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+
+  /* ---------- Stats ---------- */
+
+  .stats-section { background: var(--navy); color: #f6f2e8; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; text-align: center; }
+  @media (max-width: 760px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat-box b { display: block; font-family: 'Baloo 2', sans-serif; font-size: clamp(2rem, 4vw, 2.8rem); color: var(--gold-soft); }
+  .stat-box span { font-size: 0.9rem; color: #c6cedd; }
+
+  /* ---------- How it works ---------- */
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  @media (max-width: 760px) { .steps { grid-template-columns: 1fr; } }
+  .step { background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px; padding: 28px; box-shadow: var(--shadow); transition: transform 0.2s ease; }
+  .step:hover { transform: translateY(-4px); }
+  .step-num {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--gold-soft);
+    font-family: 'Baloo 2', sans-serif; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .step h3 { font-size: 1.08rem; margin-bottom: 8px; }
+  .step p { color: var(--ink-soft); font-size: 0.95rem; margin: 0; }
+
+  /* ---------- Features ---------- */
+
+  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  @media (max-width: 880px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .features-grid { grid-template-columns: 1fr; } }
+
+  .feature-card {
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 14px;
+    padding: 24px; box-shadow: var(--shadow); transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(11,31,58,0.14); }
+  .feature-icon {
+    width: 42px; height: 42px; border-radius: 10px; background: var(--cream-panel);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--navy);
+  }
+  .feature-card h3 { font-size: 1rem; }
+
+  .start-note {
+    margin-top: 28px; text-align: center; font-family: 'Baloo 2', sans-serif; font-size: 1.05rem; color: var(--navy);
+    background: var(--cream-panel); border-radius: 14px; padding: 18px; border: 1px solid rgba(200,155,44,0.3);
+  }
+  html[data-theme="dark"] .start-note { color: #f3e6bf; }
+
+  /* ---------- Courses ---------- */
+
+  .courses-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 880px) { .courses-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .courses-grid { grid-template-columns: 1fr; } }
+
+  .course-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 26px; box-shadow: var(--shadow); transition: transform 0.2s ease; }
+  .course-card:hover { transform: translateY(-4px); }
+  .course-icon {
+    width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: var(--gold-soft);
+    display: flex; align-items: center; justify-content: center; margin-bottom: 14px;
+  }
+  .course-code { font-family: 'Baloo 2', sans-serif; font-size: 1.2rem; font-weight: 700; }
+  .course-name { color: var(--gold); font-weight: 700; font-size: 0.85rem; margin: 4px 0 10px; }
+  .course-card p.desc { color: var(--ink-soft); font-size: 0.92rem; margin: 0 0 14px; }
+  .course-toggle {
+    background: none; border: 1.5px solid var(--navy); color: var(--navy); font-weight: 700;
+    font-family: 'Baloo 2', sans-serif; font-size: 0.85rem; padding: 8px 16px; border-radius: 999px;
+  }
+  html[data-theme="dark"] .course-toggle { border-color: var(--gold-soft); color: var(--gold-soft); }
+  .course-toggle:hover { background: var(--navy); color: #fff; }
+  .course-more {
+    max-height: 0; overflow: hidden; transition: max-height 0.3s ease, margin-top 0.3s ease;
+    font-size: 0.9rem; color: var(--ink-soft); margin-top: 0;
+  }
+  .course-card.open .course-more { max-height: 200px; margin-top: 14px; }
+
+  .register-panel {
+    background: var(--cream-panel); border-radius: 20px; padding: 30px; border: 1px solid rgba(200,155,44,0.3);
+    text-align: center; margin-top: 36px;
+  }
+  .register-badge {
+    display: inline-block; background: var(--red); color: #fff; font-family: 'Baloo 2', sans-serif;
+    font-weight: 700; padding: 12px 28px; border-radius: 999px; font-size: 1rem; text-decoration: none;
+  }
+  .register-panel .fee-label { margin-top: 18px; font-style: italic; font-weight: 700; color: var(--navy); font-size: 1.02rem; }
+  .register-panel .fee-amount { font-style: italic; font-weight: 800; color: var(--navy); font-size: 2.2rem; }
+  html[data-theme="dark"] .register-panel .fee-label, html[data-theme="dark"] .register-panel .fee-amount { color: #f3e6bf; }
+
+  /* ---------- Mock CBT ---------- */
+
+  .cbt-card {
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 18px; padding: 32px;
+    box-shadow: var(--shadow); max-width: 620px; margin: 0 auto;
+  }
+  .cbt-demo-tag {
+    display: inline-block; background: var(--red); color: #fff; font-size: 0.72rem; font-weight: 800;
+    padding: 4px 12px; border-radius: 999px; letter-spacing: 0.03em; margin-bottom: 16px;
+  }
+  .cbt-timer { font-family: 'Baloo 2', sans-serif; font-weight: 700; color: var(--navy); font-size: 1.1rem; float: right; }
+  html[data-theme="dark"] .cbt-timer { color: var(--gold-soft); }
+  .cbt-question { font-family: 'Baloo 2', sans-serif; font-size: 1.1rem; margin: 10px 0 18px; clear: both; }
+  .cbt-options { display: grid; gap: 10px; margin-bottom: 20px; }
+  .cbt-option {
+    display: flex; align-items: center; gap: 12px; padding: 12px 16px; border: 1.5px solid var(--line);
+    border-radius: 10px; background: var(--paper); font-weight: 600; width: 100%; text-align: left; color: var(--ink);
+  }
+  .cbt-option:hover { border-color: var(--gold); }
+  .cbt-option.selected { border-color: var(--gold); background: var(--cream-panel); }
+  .cbt-option.correct { border-color: #2f8f4e; background: rgba(47,143,78,0.12); }
+  .cbt-option.incorrect { border-color: var(--red); background: rgba(194,59,59,0.1); }
+  .cbt-actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .cbt-result { margin-top: 16px; font-weight: 700; font-family: 'Baloo 2', sans-serif; }
+  .cbt-result.good { color: #2f8f4e; }
+  .cbt-result.bad { color: var(--red); }
+
+  /* ---------- Timetable ---------- */
+
+  .timetable-wrap { overflow-x: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow); }
+  table.timetable { width: 100%; border-collapse: collapse; min-width: 560px; background: var(--card-bg); }
+  table.timetable th { background: var(--navy); color: #f6f2e8; font-family: 'Baloo 2', sans-serif; padding: 14px; text-align: left; font-size: 0.9rem; }
+  table.timetable td { padding: 14px; border-top: 1px solid var(--line); font-size: 0.92rem; color: var(--ink-soft); }
+  table.timetable tr:first-child td { border-top: none; }
+  .tbc { font-style: italic; opacity: 0.75; }
+
+  /* ---------- Tutors ---------- */
+
+  .tutors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+  @media (max-width: 700px) { .tutors { grid-template-columns: 1fr; } }
+  .tutor-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 16px; padding: 28px; box-shadow: var(--shadow); }
+  .tutor-top { display: flex; gap: 16px; align-items: center; margin-bottom: 14px; }
+  .tutor-avatar {
+    width: 64px; height: 64px; border-radius: 50%; background: var(--navy); color: var(--gold-soft);
+    font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 1.4rem;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .tutor-card h3 { font-size: 1.15rem; }
+  .tutor-card .role { color: var(--gold); font-weight: 700; font-size: 0.82rem; }
+  .tutor-field { font-size: 0.88rem; color: var(--ink-soft); margin: 4px 0; font-style: italic; }
+  .tutor-contact { display: inline-block; margin-top: 10px; font-size: 0.9rem; color: var(--navy); font-weight: 700; text-decoration: underline; }
+  html[data-theme="dark"] .tutor-contact { color: var(--gold-soft); }
+
+  /* ---------- Testimonials ---------- */
+
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media (max-width: 880px) { .testimonials-grid { grid-template-columns: 1fr; } }
+  .testimonial-card { background: var(--card-bg); border: 1px dashed var(--line); border-radius: 14px; padding: 24px; box-shadow: var(--shadow); }
+  .testimonial-card .quote { font-style: italic; color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 14px; }
+  .testimonial-card .who { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.92rem; color: var(--navy); }
+  html[data-theme="dark"] .testimonial-card .who { color: var(--gold-soft); }
+  .testimonial-card .placeholder-tag { font-size: 0.72rem; color: var(--red); font-weight: 800; letter-spacing: 0.02em; margin-bottom: 10px; display: block; }
+
+  /* ---------- FAQ ---------- */
+
+  .faq-list { display: grid; gap: 14px; }
+  .faq-item { background: var(--card-bg); border: 1px solid var(--line); border-radius: 12px; padding: 6px 22px; }
+  .faq-item summary {
+    cursor: pointer; font-family: 'Baloo 2', sans-serif; font-weight: 600; padding: 16px 0;
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary .plus { font-family: 'Baloo 2', sans-serif; font-size: 1.3rem; color: var(--gold); flex-shrink: 0; transition: transform 0.2s ease; }
+  .faq-item[open] summary .plus { transform: rotate(45deg); }
+  .faq-item p { margin: 0 0 18px; color: var(--ink-soft); font-size: 0.96rem; }
+
+  /* ---------- Final CTA ---------- */
+
+  .cta-band {
+    background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%); color: #f6f2e8;
+    border-radius: 20px; padding: 48px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap;
+  }
+  .cta-band h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); max-width: 20ch; }
+  .cta-band p { color: #c6cedd; margin-top: 8px; max-width: 38ch; }
+
+  /* ---------- Footer ---------- */
+
+  footer { background: var(--navy-deep); color: #d9deea; padding: 40px 0 28px; font-size: 0.9rem; border-top: 1px solid rgba(228,196,118,0.2); }
+  .footer-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 30px; margin-bottom: 26px; }
+  @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr; } }
+  .footer-grid h4 { font-family: 'Baloo 2', sans-serif; color: var(--gold-soft); font-size: 0.95rem; margin-bottom: 12px; }
+  .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .footer-grid a { color: #d9deea; text-decoration: none; }
+  .footer-grid a:hover { color: var(--gold-soft); }
+  .footer-tagline { text-align: center; padding-top: 18px; border-top: 1px solid rgba(228,196,118,0.18); font-style: italic; font-weight: 700; color: #f6f2e8; }
+  .footer-tagline span { color: var(--gold-soft); }
+
+  /* ---------- Floating buttons ---------- */
+
+  .fab {
+    position: fixed; bottom: 24px; width: 54px; height: 54px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 22px rgba(0,0,0,0.25);
+    z-index: 60; border: none; text-decoration: none;
+  }
+  .fab-whatsapp { right: 22px; background: #25D366; color: #fff; }
+  .fab-top {
+    left: 22px; background: var(--navy); color: var(--gold-soft);
+    opacity: 0; pointer-events: none; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+  .fab-top.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+  .fab svg { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+
+<!-- Reusable icon defs -->
+<svg style="display:none" aria-hidden="true">
+  <symbol id="icon-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8" fill="none"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v2.4M12 19.6V22M4.2 4.2l1.7 1.7M18.1 18.1l1.7 1.7M2 12h2.4M19.6 12H22M4.2 19.8l1.7-1.7M18.1 5.9l1.7-1.7"/></g></symbol>
+  <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-menu" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></g></symbol>
+  <symbol id="icon-close" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></g></symbol>
+  <symbol id="icon-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-whatsapp" viewBox="0 0 32 32"><path fill="currentColor" d="M16.02 3C9.37 3 3.98 8.39 3.98 15.04c0 2.26.62 4.37 1.7 6.18L4 29l7.96-1.65a12.06 12.06 0 0 0 4.06.7c6.65 0 12.04-5.39 12.04-12.04C28.06 8.39 22.67 3 16.02 3Zm6.95 17.17c-.29.82-1.44 1.5-2.35 1.69-.63.13-1.45.23-4.22-.9-3.54-1.46-5.82-5.05-6-5.28-.18-.23-1.43-1.9-1.43-3.63 0-1.73.9-2.58 1.22-2.93.32-.35.69-.44.92-.44.23 0 .46 0 .66.01.21.01.5-.08.78.6.29.7.98 2.43 1.07 2.6.09.18.14.38.03.61-.12.23-.18.37-.35.57-.18.2-.37.45-.53.6-.18.17-.36.36-.16.7.21.35.93 1.53 2 2.48 1.37 1.22 2.52 1.6 2.87 1.78.35.18.56.15.76-.09.21-.24.88-1.03 1.12-1.38.23-.35.47-.3.78-.18.32.12 2.03.96 2.38 1.13.35.18.58.26.66.41.08.15.08.86-.2 1.68Z"/></symbol>
+  <symbol id="icon-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.2L5.5 17a2 2 0 0 0 1.8 2.9h9.4a2 2 0 0 0 1.8-2.9L14 8.2V3" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-sigma" viewBox="0 0 24 24"><path d="M6 5h12l-6 6 6 8H6l5-7" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.4" fill="none"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.4" fill="none" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="currentColor" stroke-width="1.4" fill="none" transform="rotate(120 12 12)"/></symbol>
+  <symbol id="icon-leaf" viewBox="0 0 24 24"><path d="M5 19c7-1 13-6 14-14-8 1-13 6-14 14Z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-pencil" viewBox="0 0 24 24"><path d="M4 20l1-4 11-11 3 3-11 11-4 1Z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="icon-chip" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.4" stroke="currentColor" stroke-width="1.6" fill="none"/><g stroke="currentColor" stroke-width="1.4"><path d="M9 3v2M15 3v2M9 19v2M15 19v2M3 9h2M3 15h2M19 9h2M19 15h2"/></g></symbol>
+</svg>
+
+<!-- ============ HEADER / NAV ============ -->
+<header class="site-header">
+  <div class="wrap nav-bar">
+    <div class="brand-block">
+      <div class="logo-badge">
+        <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 14 L58 24 L32 34 L6 24 Z" fill="#0b1f3a"/>
+          <path d="M18 28 V38 C18 42 24 46 32 46 C40 46 46 42 46 38 V28" stroke="#0b1f3a" stroke-width="2.6" fill="none"/>
+          <circle cx="54" cy="24" r="4" fill="#c89b2c"/>
+          <circle cx="24" cy="46" r="11" fill="#c89b2c"/>
+          <path d="M20 46 L23 49 L29 42" stroke="#0b1f3a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-text">80's Online <span>Science Tutorial</span></div>
+        <div class="brand-sub">UNIVERSITY OF BENIN</div>
+      </div>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#courses">Courses</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#tutors">Tutors</a></li>
+      <li><a href="#timetable">Timetable</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg aria-hidden="true"><use href="#icon-moon"/></svg>
+      </button>
+      <a class="nav-cta" href="https://wa.me/2348100020269?text=Hello%2C%20my%20name%20is%20______%20and%20I%27d%20like%20to%20register%20for%20your%20tutorial." target="_blank" rel="noopener">Register</a>
+      <button class="hamburger" id="hamburgerBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <svg aria-hidden="true"><use href="#icon-menu"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+    <a href="#home">Home</a>
+    <a href="#courses">Courses</a>
+    <a href="#features">Features</a>
+    <a href="#tutors">Tutors</a>
+    <a href="#timetable">Timetable</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="home">
+  <div class="bg-motif" aria-hidden="true">
+    <svg width="340" height="340" style="top:-60px; right:-60px; opacity:0.08;" viewBox="0 0 200 200"><circle cx="100" cy="100" r="95" stroke="#e3c272" stroke-width="1" fill="none"/><circle cx="100" cy="100" r="65" stroke="#e3c272" stroke-width="1" fill="none"/></svg>
+    <svg width="90" height="90" style="bottom:8%; left:4%; opacity:0.12;" viewBox="0 0 24 24"><path d="M6 5h12l-6 6 6 8H6l5-7" stroke="#e3c272" stroke-width="1.4" fill="none"/></svg>
+  </div>
+  <div class="wrap">
+    <div>
+      <div class="hero-eyebrow">For UNIBEN freshers — Science departments</div>
+      <h1>Your first class journey starts here.</h1>
+      <h2 class="sub">100 Level First Semester Tutorials</h2>
+      <p class="lede">A focused learning experience designed to help UNIBEN freshers understand their courses, prepare effectively for examinations and build strong academic foundations.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="https://wa.me/2348100020269?text=Hello%2C%20my%20name%20is%20______%20and%20I%27d%20like%20to%20register%20for%20your%20tutorial." target="_blank" rel="noopener">Join the Bootcamp</a>
+        <a class="btn-secondary" href="#courses">Explore Our Courses</a>
+      </div>
+      <div class="hero-pills">
+        <div class="pill"><b>3 months</b><span>of preparation</span></div>
+        <div class="pill"><b>4 hrs</b><span>intensive teaching / day</span></div>
+        <div class="pill"><b>₦5,000</b><span>per month</span></div>
+      </div>
+    </div>
+    <div class="hero-figure">
+      <div class="float-card c1"><span class="dot"></span>Live Classes</div>
+      <div class="float-card c2"><span class="dot"></span>Mock CBT</div>
+      <div class="float-card c3"><span class="dot"></span>Study Materials</div>
+      <div class="float-card c4"><span class="dot"></span>Mentorship</div>
+      <svg viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="40" y="110" width="140" height="10" rx="4" fill="#0f2a4d"/>
+        <rect x="55" y="60" width="110" height="55" rx="6" fill="#132f57" stroke="#e3c272" stroke-width="1.5"/>
+        <rect x="65" y="70" width="90" height="35" rx="3" fill="#0b1f3a"/>
+        <path d="M70 92h40M70 82h55" stroke="#e3c272" stroke-width="2" stroke-linecap="round"/>
+        <path d="M30 120 C30 95 55 95 60 110" stroke="#c89b2c" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="30" cy="112" r="10" fill="#c89b2c"/>
+        <path d="M110 30 L140 42 L110 54 L80 42 Z" fill="#e3c272"/>
+        <path d="M95 46 V58 C95 63 101 67 110 67 C119 67 125 63 125 58 V46" stroke="#e3c272" stroke-width="2" fill="none"/>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STATS ============ -->
+<section class="stats-section" aria-labelledby="stats-heading">
+  <div class="wrap">
+    <h2 id="stats-heading" class="visually-hidden">Bootcamp at a glance</h2>
+    <div class="stats-grid">
+      <div class="stat-box reveal"><b data-count="3">0</b><span>Months of Preparation</span></div>
+      <div class="stat-box reveal"><b data-count="4">0</b><span>Hours of Teaching / Day</span></div>
+      <div class="stat-box reveal"><b data-count="6">0</b><span>Courses Covered</span></div>
+      <div class="stat-box reveal"><b data-count="9">0</b><span>Programme Features</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how-it-works" style="background:var(--white);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">How it works</div>
+      <h2>From registering to your first class</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <h3>Register on WhatsApp</h3>
+        <p>Tap Register, send the pre-filled message, and tell us your name.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <h3>Join the class group</h3>
+        <p>You'll be added to the bootcamp WhatsApp group with the full schedule and class links.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <h3>Attend live &amp; catch up anytime</h3>
+        <p>Join classes live, or use the recordings if a session clashes with your timetable.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features" style="background:var(--paper);">
+  <div class="bg-motif" aria-hidden="true">
+    <svg width="200" height="200" style="top:4%; right:-5%; opacity:0.06;" viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.2L5.5 17a2 2 0 0 0 1.8 2.9h9.4a2 2 0 0 0 1.8-2.9L14 8.2V3" stroke="#0b1f3a" stroke-width="1" fill="none"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">What's included</div>
+      <h2>Everything you need for a first-class semester</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>3 Intensive Months of Preparation</h3></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>4hrs of Intensive Teaching per Day</h3></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>Monthly Mock Sessions</h3></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>Study-With-Me Sessions</h3></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>Mentorship Programme</h3></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>Access to Premium Materials</h3></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>Brainstorming Sessions</h3></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>Academic Progress Monitoring</h3></div>
+      <div class="feature-card reveal"><div class="feature-icon"><svg width="22" height="22"><use href="#icon-check"/></svg></div><h3>Monthly Prize for Best-Performing Students</h3></div>
+    </div>
+    <div class="start-note reveal">Next cohort starting soon — register now to be notified of the exact date.</div>
+  </div>
+</section>
+
+<!-- ============ COURSES ============ -->
+<section id="courses" style="background:var(--white);">
+  <div class="bg-motif" aria-hidden="true">
+    <svg width="160" height="160" style="bottom:0; left:-4%; opacity:0.06;" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8" fill="#0b1f3a"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="#0b1f3a" stroke-width="1" fill="none"/><ellipse cx="12" cy="12" rx="9" ry="3.6" stroke="#0b1f3a" stroke-width="1" fill="none" transform="rotate(60 12 12)"/></svg>
+  </div>
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Courses</div>
+      <h2>Tutorials for your 100 level first semester courses</h2>
+      <p>Tap a course to see more about how we cover it in the bootcamp.</p>
+    </div>
+    <div class="courses-grid">
+
+      <div class="course-card reveal" data-course>
+        <div class="course-icon"><svg width="22" height="22"><use href="#icon-flask"/></svg></div>
+        <div class="course-code">CHM101</div>
+        <div class="course-name">General Chemistry I</div>
+        <p class="desc">Covered as part of the First Class Bootcamp.</p>
+        <button class="course-toggle" type="button" aria-expanded="false">Explore course</button>
+        <div class="course-more">Sessions follow your department's course outline, with practice questions and a mock session before exams.</div>
+      </div>
+
+      <div class="course-card reveal" data-course>
+        <div class="course-icon"><svg width="22" height="22"><use href="#icon-sigma"/></svg></div>
+        <div class="course-code">MTH101</div>
+        <div class="course-name">Algebra</div>
+        <p class="desc">Covered as part of the First Class Bootcamp.</p>
+        <button class="course-toggle" type="button" aria-expanded="false">Explore course</button>
+        <div class="course-more">Sessions follow your department's course outline, with practice questions and a mock session before exams.</div>
+      </div>
+
+      <div class="course-card reveal" data-course>
+        <div class="course-icon"><svg width="22" height="22"><use href="#icon-atom"/></svg></div>
+        <div class="course-code">PHY101</div>
+        <div class="course-name">General Physics I</div>
+        <p class="desc">Covered as part of the First Class Bootcamp.</p>
+        <button class="course-toggle" type="button" aria-expanded="false">Explore course</button>
+        <div class="course-more">Sessions follow your department's course outline, with practice questions and a mock session before exams.</div>
+      </div>
+
+      <div class="course-card reveal" data-course>
+        <div class="course-icon"><svg width="22" height="22"><use href="#icon-leaf"/></svg></div>
+        <div class="course-code">BIO101</div>
+        <div class="course-name">General Biology I</div>
+        <p class="desc">Covered as part of the First Class Bootcamp.</p>
+        <button class="course-toggle" type="button" aria-expanded="false">Explore course</button>
+        <div class="course-more">Sessions follow your department's course outline, with practice questions and a mock session before exams.</div>
+      </div>
+
+      <div class="course-card reveal" data-course>
+        <div class="course-icon"><svg width="22" height="22"><use href="#icon-pencil"/></svg></div>
+        <div class="course-code">GST111/112</div>
+        <div class="course-name">General Studies</div>
+        <p class="desc">Covered as part of the First Class Bootcamp.</p>
+        <button class="course-toggle" type="button" aria-expanded="false">Explore course</button>
+        <div class="course-more">Sessions follow your department's course outline, with practice questions and a mock session before exams.</div>
+      </div>
+
+      <div class="course-card reveal" data-course>
+        <div class="course-icon"><svg width="22" height="22"><use href="#icon-chip"/></svg></div>
+        <div class="course-code">CSC101</div>
+        <div class="course-name">Introduction to Computing</div>
+        <p class="desc">Covered as part of the First Class Bootcamp.</p>
+        <button class="course-toggle" type="button" aria-expanded="false">Explore course</button>
+        <div class="course-more">Sessions follow your department's course outline, with practice questions and a mock session before exams.</div>
+      </div>
+
+    </div>
+
+    <div class="register-panel reveal">
+      <a class="register-badge" href="https://wa.me/2348100020269?text=Hello%2C%20my%20name%20is%20______%20and%20I%27d%20like%20to%20register%20for%20your%20tutorial." target="_blank" rel="noopener">Register Now!</a>
+      <div class="fee-label">Monthly Fee</div>
+      <div class="fee-amount">₦5,000</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MOCK CBT PREVIEW ============ -->
+<section id="mock-cbt" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Try it out</div>
+      <h2>Mock CBT preview</h2>
+      <p>A small taste of our mock computer-based test format.</p>
+    </div>
+    <div class="cbt-card reveal">
+      <span class="cbt-demo-tag">DEMO ONLY — NOT A REAL EXAM</span>
+      <span class="cbt-timer" id="cbtTimer" aria-live="polite">00:30</span>
+      <p class="cbt-question">What is the SI unit of force?</p>
+      <div class="cbt-options" id="cbtOptions" role="radiogroup" aria-label="Answer options">
+        <button class="cbt-option" type="button" data-correct="false">Watt</button>
+        <button class="cbt-option" type="button" data-correct="true">Newton</button>
+        <button class="cbt-option" type="button" data-correct="false">Joule</button>
+        <button class="cbt-option" type="button" data-correct="false">Pascal</button>
+      </div>
+      <div class="cbt-actions">
+        <button class="btn-primary" id="cbtSubmit" type="button" style="color:var(--navy-deep);">Submit</button>
+        <button class="btn-secondary" id="cbtReset" type="button" style="border-color:var(--navy); color:var(--navy);">Try again</button>
+      </div>
+      <div class="cbt-result" id="cbtResult" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMETABLE ============ -->
+<section id="timetable" style="background:var(--white);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Timetable</div>
+      <h2>Weekly class schedule</h2>
+      <p>Classes run daily, Monday to Saturday, split into two sessions each evening.</p>
+    </div>
+    <div class="timetable-wrap reveal">
+      <table class="timetable">
+        <thead><tr><th>Day</th><th>7:00 – 9:00 PM</th><th>9:00 – 11:00 PM</th></tr></thead>
+        <tbody>
+          <tr><td>Monday</td><td>MTH101</td><td>GST111</td></tr>
+          <tr><td>Tuesday</td><td>CHM101</td><td>PHY101</td></tr>
+          <tr><td>Wednesday</td><td>BIO101</td><td>MTH101</td></tr>
+          <tr><td>Thursday</td><td>GST112</td><td>CHM101</td></tr>
+          <tr><td>Friday</td><td>PHY101</td><td>CSC101</td></tr>
+          <tr><td>Saturday</td><td>BIO101</td><td>Revision</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="start-note reveal" style="margin-top:22px;">Classes start Monday, November 2nd</p>
+  </div>
+</section>
+
+<!-- ============ TUTORS ============ -->
+<section id="tutors" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Your tutors</div>
+      <h2>Meet the people teaching your classes</h2>
+    </div>
+    <div class="tutors">
+      <div class="tutor-card reveal">
+        <div class="tutor-top">
+          <div class="tutor-avatar" aria-hidden="true">F</div>
+          <div>
+            <h3>Dr. Fenzo</h3>
+            <div class="role">Tutor</div>
+          </div>
+        </div>
+        <div class="tutor-field">Academic background: to be added</div>
+        <div class="tutor-field">Teaching focus: to be added</div>
+        <a class="tutor-contact" href="tel:+2349069747032">Call 09069747032</a>
+      </div>
+      <div class="tutor-card reveal">
+        <div class="tutor-top">
+          <div class="tutor-avatar" aria-hidden="true">E</div>
+          <div>
+            <h3>Dr. Eben</h3>
+            <div class="role">Tutor</div>
+          </div>
+        </div>
+        <div class="tutor-field">Academic background: to be added</div>
+        <div class="tutor-field">Teaching focus: to be added</div>
+        <a class="tutor-contact" href="tel:+2347025601383">Call 07025601383</a>
+      </div>
+    </div>
+    <p class="start-note reveal" style="margin-top:24px; text-align:left;">Send over each tutor's academic background, teaching focus and a short bio, and we'll add them here.</p>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials" style="background:var(--white);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">Testimonials</div>
+      <h2>What students are saying</h2>
+      <p>Placeholder cards below — replace with real, permissioned student feedback when available.</p>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <span class="placeholder-tag">PLACEHOLDER — REPLACE WITH REAL FEEDBACK</span>
+        <p class="quote">"[Add a real student quote here]"</p>
+        <div class="who">[Student name] — [Department / Level]</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <span class="placeholder-tag">PLACEHOLDER — REPLACE WITH REAL FEEDBACK</span>
+        <p class="quote">"[Add a real student quote here]"</p>
+        <div class="who">[Student name] — [Department / Level]</div>
+      </div>
+      <div class="testimonial-card reveal">
+        <span class="placeholder-tag">PLACEHOLDER — REPLACE WITH REAL FEEDBACK</span>
+        <p class="quote">"[Add a real student quote here]"</p>
+        <div class="who">[Student name] — [Department / Level]</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section id="faq" style="background:var(--paper);">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="kicker">FAQ</div>
+      <h2>Questions freshers ask before registering</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-item reveal">
+        <summary>Are classes live or recorded?<span class="plus">+</span></summary>
+        <p>Classes are taught live, and recordings are made available afterward so you don't lose a session to a clash or a bad network day.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>What if I miss a class?<span class="plus">+</span></summary>
+        <p>You can catch up using the class recording, then message your tutor directly with any questions.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>How do I pay the ₦5,000 monthly fee?<span class="plus">+</span></summary>
+        <p>Payment details are shared directly with you on WhatsApp once you register.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Who teaches the classes?<span class="plus">+</span></summary>
+        <p>Dr. Fenzo and Dr. Eben — see the Tutors section above for how to reach them directly.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>How do I register?<span class="plus">+</span></summary>
+        <p>Tap any "Register" button on this page to message us on WhatsApp with your name, and we'll add you to the class group.</p>
+      </details>
+      <details class="faq-item reveal">
+        <summary>Will I get study materials?<span class="plus">+</span></summary>
+        <p>Yes — premium learning materials are included as part of the bootcamp features listed above.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section>
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div>
+        <h2>Ready to join the bootcamp?</h2>
+        <p>Register on WhatsApp now and we'll add you to the class group with the full schedule.</p>
+      </div>
+      <a class="btn-primary" href="https://wa.me/2348100020269?text=Hello%2C%20my%20name%20is%20______%20and%20I%27d%20like%20to%20register%20for%20your%20tutorial." target="_blank" rel="noopener">Register on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-text">80's Online <span>Science Tutorial</span></div>
+        <div class="brand-sub">UNIVERSITY OF BENIN</div>
+        <p style="margin-top:12px; color:#aab3c5; font-size:0.88rem;">Simplifying Academic Works for UNIBEN freshers.</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#tutors">Tutors</a></li>
+          <li><a href="#timetable">Timetable</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:80sonlinetutorial@gmail.com">80sonlinetutorial@gmail.com</a></li>
+          <li><a href="tel:+2349069747032">Dr. Fenzo: 09069747032</a></li>
+          <li><a href="tel:+2347025601383">Dr. Eben: 07025601383</a></li>
+          <li><a href="https://wa.me/2348100020269?text=Hello%2C%20my%20name%20is%20______%20and%20I%27d%20like%20to%20register%20for%20your%20tutorial." target="_blank" rel="noopener">Register on WhatsApp</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-tagline">80's Online Tutorial <span>— Fostering Academic Excellence</span></div>
+  </div>
+</footer>
+
+<!-- Floating buttons -->
+<a class="fab fab-whatsapp" href="https://wa.me/2348100020269?text=Hello%2C%20my%20name%20is%20______%20and%20I%27d%20like%20to%20register%20for%20your%20tutorial." target="_blank" rel="noopener" aria-label="Register on WhatsApp">
+  <svg aria-hidden="true"><use href="#icon-whatsapp"/></svg>
+</a>
+<button class="fab fab-top" id="backToTop" type="button" aria-label="Back to top">
+  <svg aria-hidden="true"><use href="#icon-up"/></svg>
+</button>
+
+<script>
+(function () {
+  "use strict";
+  try {
+
+  var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Theme toggle (in-memory only; defaults to system preference) */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    themeBtn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    themeBtn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    themeBtn.innerHTML = theme === 'dark'
+      ? '<svg aria-hidden="true"><use href="#icon-sun"/></svg>'
+      : '<svg aria-hidden="true"><use href="#icon-moon"/></svg>';
+  }
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(systemDark ? 'dark' : 'light');
+  themeBtn.addEventListener('click', function () {
+    var current = root.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  /* Mobile menu */
+  var hamburger = document.getElementById('hamburgerBtn');
+  var mobileMenu = document.getElementById('mobileMenu');
+  hamburger.addEventListener('click', function () {
+    var isOpen = mobileMenu.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    hamburger.innerHTML = isOpen
+      ? '<svg aria-hidden="true"><use href="#icon-close"/></svg>'
+      : '<svg aria-hidden="true"><use href="#icon-menu"/></svg>';
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.innerHTML = '<svg aria-hidden="true"><use href="#icon-menu"/></svg>';
+    });
+  });
+
+  /* Scroll reveal */
+  var revealEls = document.querySelectorAll('.reveal');
+  if (prefersReduced || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) { el.classList.add('in-view'); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* Animated stat counters */
+  var statEls = document.querySelectorAll('.stat-box b[data-count]');
+  function animateCount(el) {
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if (prefersReduced) { el.textContent = target; return; }
+    var current = 0;
+    var duration = 900;
+    var start = null;
+    function step(ts) {
+      if (!start) start = ts;
+      var progress = Math.min((ts - start) / duration, 1);
+      el.textContent = Math.floor(progress * target);
+      if (progress < 1) { requestAnimationFrame(step); } else { el.textContent = target; }
+    }
+    requestAnimationFrame(step);
+  }
+  if ('IntersectionObserver' in window) {
+    var statIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          statIo.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    statEls.forEach(function (el) { statIo.observe(el); });
+  } else {
+    statEls.forEach(animateCount);
+  }
+
+  /* Course card expand/collapse */
+  document.querySelectorAll('[data-course]').forEach(function (card) {
+    var btn = card.querySelector('.course-toggle');
+    btn.addEventListener('click', function () {
+      var open = card.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.textContent = open ? 'Hide details' : 'Explore course';
+    });
+  });
+
+  /* Mock CBT demo */
+  var cbtOptions = document.querySelectorAll('.cbt-option');
+  var cbtSubmit = document.getElementById('cbtSubmit');
+  var cbtReset = document.getElementById('cbtReset');
+  var cbtResult = document.getElementById('cbtResult');
+  var cbtTimerEl = document.getElementById('cbtTimer');
+  var selected = null;
+  var cbtInterval = null;
+  var timeLeft = 30;
+
+  function updateTimerDisplay() {
+    var m = Math.floor(timeLeft / 60).toString().padStart(2, '0');
+    var s = (timeLeft % 60).toString().padStart(2, '0');
+    cbtTimerEl.textContent = m + ':' + s;
+  }
+
+  function startTimer() {
+    clearInterval(cbtInterval);
+    timeLeft = 30;
+    updateTimerDisplay();
+    cbtInterval = setInterval(function () {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(cbtInterval);
+        submitAnswer();
+      }
+    }, 1000);
+  }
+
+  cbtOptions.forEach(function (opt) {
+    opt.addEventListener('click', function () {
+      cbtOptions.forEach(function (o) { o.classList.remove('selected'); });
+      opt.classList.add('selected');
+      selected = opt;
+    });
+  });
+
+  function submitAnswer() {
+    clearInterval(cbtInterval);
+    cbtOptions.forEach(function (o) { o.disabled = true; });
+    var correctOpt = Array.prototype.find.call(cbtOptions, function (o) { return o.dataset.correct === 'true'; });
+    correctOpt.classList.add('correct');
+    if (selected && selected.dataset.correct !== 'true') {
+      selected.classList.add('incorrect');
+      cbtResult.textContent = 'Not quite — the correct answer is highlighted above.';
+      cbtResult.className = 'cbt-result bad';
+    } else if (selected) {
+      cbtResult.textContent = 'Correct! Well done.';
+      cbtResult.className = 'cbt-result good';
+    } else {
+      cbtResult.textContent = 'Time up — the correct answer is highlighted above.';
+      cbtResult.className = 'cbt-result bad';
+    }
+  }
+
+  cbtSubmit.addEventListener('click', submitAnswer);
+
+  cbtReset.addEventListener('click', function () {
+    cbtOptions.forEach(function (o) {
+      o.disabled = false;
+      o.classList.remove('selected', 'correct', 'incorrect');
+    });
+    selected = null;
+    cbtResult.textContent = '';
+    cbtResult.className = 'cbt-result';
+    startTimer();
+  });
+
+  startTimer();
+
+  /* Back to top */
+  var backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 500) { backToTop.classList.add('show'); }
+    else { backToTop.classList.remove('show'); }
+  });
+  backToTop.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+
+  } catch (err) {
+    /* If any script above fails, make sure nothing stays hidden */
+    document.documentElement.classList.remove('js-anim');
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in-view'); });
+  }
+})();
+</script>
+
+</body>
+</html>

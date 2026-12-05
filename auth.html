@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up / Login — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+  <div class="brand-row">
+    <div class="logo-badge">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 14 L58 24 L32 34 L6 24 Z" fill="#f8f6ef"/>
+        <circle cx="54" cy="24" r="4" fill="#c89b2c"/>
+      </svg>
+    </div>
+    <div class="brand-text">80's Online <span>Science Tutorial</span></div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" id="tabLogin" type="button" role="tab" aria-selected="true">Log In</button>
+    <button class="tab-btn" id="tabSignup" type="button" role="tab" aria-selected="false">Sign Up</button>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <form class="form-panel active" id="loginForm">
+    <div class="field">
+      <label for="loginEmail">Email</label>
+      <input type="email" id="loginEmail" required autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="loginPassword">Password</label>
+      <input type="password" id="loginPassword" required autocomplete="current-password">
+    </div>
+    <button class="btn-primary" type="submit" id="loginSubmit">Log In</button>
+    <div class="message" id="loginMessage"></div>
+  </form>
+
+  <!-- SIGNUP FORM -->
+  <form class="form-panel" id="signupForm">
+    <div class="field">
+      <label for="signupEmail">Email</label>
+      <input type="email" id="signupEmail" required autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="signupPassword">Password</label>
+      <input type="password" id="signupPassword" required minlength="6" autocomplete="new-password">
+    </div>
+    <div class="field">
+      <label for="signupConfirm">Confirm password</label>
+      <input type="password" id="signupConfirm" required minlength="6" autocomplete="new-password">
+    </div>
+    <button class="btn-primary" type="submit" id="signupSubmit">Create Account</button>
+    <div class="message" id="signupMessage"></div>
+  </form>
+
+  <p class="hint">This is Step 1 of the full app — after login you'll land on a placeholder dashboard. Name, level, department, and institution selection are added in the next build step.</p>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+
+  // If already logged in, skip straight to the dashboard
+  onAuthStateChanged(auth, (user) => {
+    if (user) window.location.href = "dashboard.html";
+  });
+
+  // ---- Tab switching ----
+  const tabLogin = document.getElementById("tabLogin");
+  const tabSignup = document.getElementById("tabSignup");
+  const loginForm = document.getElementById("loginForm");
+  const signupForm = document.getElementById("signupForm");
+
+  function showTab(tab) {
+    const isLogin = tab === "login";
+    tabLogin.classList.toggle("active", isLogin);
+    tabSignup.classList.toggle("active", !isLogin);
+    tabLogin.setAttribute("aria-selected", isLogin ? "true" : "false");
+    tabSignup.setAttribute("aria-selected", (!isLogin).toString());
+    loginForm.classList.toggle("active", isLogin);
+    signupForm.classList.toggle("active", !isLogin);
+  }
+  tabLogin.addEventListener("click", () => showTab("login"));
+  tabSignup.addEventListener("click", () => showTab("signup"));
+
+  // ---- Helpers ----
+  function showMessage(el, text, type) {
+    el.textContent = text;
+    el.className = "message show " + type;
+  }
+
+  function friendlyError(code) {
+    switch (code) {
+      case "auth/email-already-in-use": return "That email is already registered — try logging in instead.";
+      case "auth/invalid-email": return "That email address doesn't look right.";
+      case "auth/weak-password": return "Password should be at least 6 characters.";
+      case "auth/invalid-credential":
+      case "auth/wrong-password":
+      case "auth/user-not-found": return "Incorrect email or password.";
+      case "auth/too-many-requests": return "Too many attempts — please wait a moment and try again.";
+      default: return "Something went wrong. Please try again.";
+    }
+  }
+
+  // ---- Login ----
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+    const msgEl = document.getElementById("loginMessage");
+    const btn = document.getElementById("loginSubmit");
+    msgEl.className = "message";
+    btn.disabled = true; btn.textContent = "Logging in...";
+    try {
+      await signInWithEmailAndPassword(auth, email, password);
+      window.location.href = "dashboard.html";
+    } catch (err) {
+      showMessage(msgEl, friendlyError(err.code), "error");
+    } finally {
+      btn.disabled = false; btn.textContent = "Log In";
+    }
+  });
+
+  // ---- Signup ----
+  signupForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const confirm = document.getElementById("signupConfirm").value;
+    const msgEl = document.getElementById("signupMessage");
+    const btn = document.getElementById("signupSubmit");
+    msgEl.className = "message";
+
+    if (password !== confirm) {
+      showMessage(msgEl, "Passwords don't match.", "error");
+      return;
+    }
+
+    btn.disabled = true; btn.textContent = "Creating account...";
+    try {
+      await createUserWithEmailAndPassword(auth, email, password);
+      window.location.href = "dashboard.html";
+    } catch (err) {
+      showMessage(msgEl, friendlyError(err.code), "error");
+    } finally {
+      btn.disabled = false; btn.textContent = "Create Account";
+    }
+  });
+</script>
+
+</body>
+</html>
