@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card" id="loadingCard">
+  <p class="hint" style="margin-top:0;">Checking access...</p>
+</div>
+
+<div class="card" id="deniedCard" style="display:none; text-align:center;">
+  <h2 style="font-size:1.1rem; margin-bottom:10px;">🚫 Access denied</h2>
+  <p class="hint" style="margin-top:0; margin-bottom:20px;">
+    This account doesn't have admin access.
+  </p>
+  <a class="btn-outline" href="dashboard.html" style="display:block; text-decoration:none; text-align:center;">Go to your dashboard</a>
+</div>
+
+<div class="card" id="adminCard" style="display:none; max-width:560px; text-align:center;">
+  <div class="brand-row" style="justify-content:center;">
+    <div class="logo-badge">
+      <svg width="24" height="24" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <path d="M32 14 L58 24 L32 34 L6 24 Z" fill="#f8f6ef"/>
+        <circle cx="54" cy="24" r="4" fill="#c89b2c"/>
+      </svg>
+    </div>
+    <div class="brand-text">80's Online <span>Science Tutorial</span> — Admin</div>
+  </div>
+
+  <h2 style="font-size:1.2rem; margin-bottom:10px;">Welcome, Admin 🛠️</h2>
+  <p class="hint" style="margin-top:0; margin-bottom:24px;">
+    Access confirmed. The actual admin panel screens — managing institutions,
+    services, courses, timetable, tutors, price, WhatsApp number, message
+    template, and testimonials — are built in the next step.
+  </p>
+
+  <button class="btn-outline" id="signOutBtn" type="button">Sign Out</button>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const loadingCard = document.getElementById("loadingCard");
+  const deniedCard = document.getElementById("deniedCard");
+  const adminCard = document.getElementById("adminCard");
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = "auth.html";
+      return;
+    }
+
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      const role = snap.exists() ? snap.data().role : null;
+
+      loadingCard.style.display = "none";
+
+      if (role === "admin") {
+        adminCard.style.display = "block";
+      } else {
+        deniedCard.style.display = "block";
+      }
+    } catch (err) {
+      console.error(err);
+      loadingCard.style.display = "none";
+      deniedCard.style.display = "block";
+    }
+  });
+
+  document.getElementById("signOutBtn").addEventListener("click", async () => {
+    await signOut(auth);
+    window.location.href = "auth.html";
+  });
+</script>
+
+</body>
+</html>
