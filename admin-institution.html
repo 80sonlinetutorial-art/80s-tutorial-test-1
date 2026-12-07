@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin: Services — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style> body { align-items: flex-start; padding-top: 32px; } </style>
+</head>
+<body>
+
+<div class="card" id="loadingCard" style="max-width:560px;">
+  <p class="hint" style="margin-top:0;">Checking access...</p>
+</div>
+
+<div class="card" id="deniedCard" style="display:none; max-width:420px; text-align:center;">
+  <h2 style="font-size:1.1rem; margin-bottom:10px;">🚫 Access denied</h2>
+  <p class="hint" style="margin-top:0; margin-bottom:20px;">This account doesn't have admin access.</p>
+  <a class="btn-outline" href="dashboard.html" style="display:block; text-decoration:none; text-align:center;">Go to your dashboard</a>
+</div>
+
+<div class="card" id="adminCard" style="display:none; max-width:560px;">
+  <a class="back-link" href="admin.html">‹ Back to institutions</a>
+  <h2 style="font-size:1.15rem; margin:14px 0 18px;" id="instTitle">Services</h2>
+
+  <div id="servicesListEl"></div>
+
+  <hr class="section-divider">
+
+  <h2 style="font-size:1.05rem; margin-bottom:14px;">Add a service</h2>
+  <p class="hint" style="margin-top:0; margin-bottom:16px; text-align:left;">
+    Just the basics here — you'll fill in courses, fee, timetable, etc. on the next screen after creating it.
+  </p>
+  <form id="addServiceForm">
+    <div class="field">
+      <label for="svcName">Service name</label>
+      <input type="text" id="svcName" required placeholder="e.g. First Class Bootcamp">
+    </div>
+    <div class="field">
+      <label for="svcId">Short ID (no spaces)</label>
+      <input type="text" id="svcId" required placeholder="e.g. first-class-bootcamp">
+    </div>
+    <button class="btn-primary" type="submit" id="addServiceSubmit">Create Service</button>
+    <div class="message" id="addServiceMessage"></div>
+  </form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, collection, getDocs
+  } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const params = new URLSearchParams(window.location.search);
+  const instId = params.get("inst");
+
+  const loadingCard = document.getElementById("loadingCard");
+  const deniedCard = document.getElementById("deniedCard");
+  const adminCard = document.getElementById("adminCard");
+  const servicesListEl = document.getElementById("servicesListEl");
+
+  if (!instId) {
+    window.location.href = "admin.html";
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { window.location.href = "auth.html"; return; }
+
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      const role = snap.exists() ? snap.data().role : null;
+      loadingCard.style.display = "none";
+
+      if (role !== "admin") { deniedCard.style.display = "block"; return; }
+
+      adminCard.style.display = "block";
+      await loadInstitutionHeader();
+      await loadServices();
+    } catch (err) {
+      console.error(err);
+      loadingCard.style.display = "none";
+      deniedCard.style.display = "block";
+    }
+  });
+
+  async function loadInstitutionHeader() {
+    try {
+      const snap = await getDoc(doc(db, "institutions", instId));
+      document.getElementById("instTitle").textContent = snap.exists()
+        ? `Services — ${snap.data().name}`
+        : "Services";
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  async function loadServices() {
+    servicesListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">Loading...</p>';
+    try {
+      const snaps = await getDocs(collection(db, "institutions", instId, "services"));
+      if (snaps.empty) {
+        servicesListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">No services yet — add one below.</p>';
+        return;
+      }
+      servicesListEl.innerHTML = "";
+      snaps.forEach((snap) => {
+        const data = snap.data();
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = `
+          <div>
+            <div class="row-main">${escapeHtml(data.name || snap.id)}<span class="badge ${data.active ? 'active' : 'inactive'}">${data.active ? 'Active' : 'Inactive'}</span></div>
+            <div class="row-sub">${escapeHtml(data.tagline || '')}</div>
+          </div>
+          <div class="row-actions">
+            <a href="admin-service.html?inst=${encodeURIComponent(instId)}&service=${encodeURIComponent(snap.id)}">Edit</a>
+          </div>
+        `;
+        servicesListEl.appendChild(row);
+      });
+    } catch (err) {
+      console.error(err);
+      servicesListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">Couldn\'t load services.</p>';
+    }
+  }
+
+  document.getElementById("addServiceForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("svcName").value.trim();
+    const svcId = document.getElementById("svcId").value.trim().toLowerCase().replace(/\s+/g, "-");
+    const msgEl = document.getElementById("addServiceMessage");
+    const btn = document.getElementById("addServiceSubmit");
+
+    msgEl.className = "message";
+    btn.disabled = true; btn.textContent = "Creating...";
+
+    try {
+      await setDoc(doc(db, "institutions", instId, "services", svcId), {
+        name,
+        active: false,
+        courses: [],
+        features: [],
+        timetable: []
+      });
+      window.location.href = `admin-service.html?inst=${encodeURIComponent(instId)}&service=${encodeURIComponent(svcId)}`;
+    } catch (err) {
+      console.error(err);
+      msgEl.textContent = "Couldn't create service — please try again.";
+      msgEl.className = "message show error";
+      btn.disabled = false; btn.textContent = "Create Service";
+    }
+  });
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>

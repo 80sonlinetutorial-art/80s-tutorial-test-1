@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style> body { align-items: flex-start; padding-top: 32px; } </style>
+</head>
+<body>
+
+<div class="card" id="loadingCard" style="max-width:560px;">
+  <p class="hint" style="margin-top:0;">Checking access...</p>
+</div>
+
+<div class="card" id="deniedCard" style="display:none; max-width:420px; text-align:center;">
+  <h2 style="font-size:1.1rem; margin-bottom:10px;">🚫 Access denied</h2>
+  <p class="hint" style="margin-top:0; margin-bottom:20px;">This account doesn't have admin access.</p>
+  <a class="btn-outline" href="dashboard.html" style="display:block; text-decoration:none; text-align:center;">Go to your dashboard</a>
+</div>
+
+<div class="card" id="adminCard" style="display:none; max-width:560px;">
+  <div class="top-bar">
+    <div class="brand-row" style="margin-bottom:0;">
+      <div class="logo-badge">
+        <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M32 14 L58 24 L32 34 L6 24 Z" fill="#f8f6ef"/>
+          <circle cx="54" cy="24" r="4" fill="#c89b2c"/>
+        </svg>
+      </div>
+      <div class="brand-text">Admin Panel</div>
+    </div>
+    <button class="btn-outline" id="signOutBtn" type="button" style="width:auto; padding:8px 16px; font-size:0.85rem;">Sign Out</button>
+  </div>
+
+  <h2 style="font-size:1.1rem; margin-bottom:14px;">Institutions</h2>
+  <div id="instListEl"></div>
+
+  <hr class="section-divider">
+
+  <h2 style="font-size:1.05rem; margin-bottom:14px;">Add an institution</h2>
+  <form id="addInstForm">
+    <div class="field">
+      <label for="instName">Institution name</label>
+      <input type="text" id="instName" required placeholder="e.g. University of Lagos (UNILAG)">
+    </div>
+    <div class="field">
+      <label for="instCode">Short code</label>
+      <input type="text" id="instCode" required placeholder="e.g. unilag">
+    </div>
+    <div class="field-check">
+      <input type="checkbox" id="instActive" checked>
+      <label for="instActive">Active (visible to students immediately)</label>
+    </div>
+    <button class="btn-primary" type="submit" id="addInstSubmit">Add Institution</button>
+    <div class="message" id="addInstMessage"></div>
+  </form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, setDoc, collection, getDocs, updateDoc
+  } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const loadingCard = document.getElementById("loadingCard");
+  const deniedCard = document.getElementById("deniedCard");
+  const adminCard = document.getElementById("adminCard");
+  const instListEl = document.getElementById("instListEl");
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { window.location.href = "auth.html"; return; }
+
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      const role = snap.exists() ? snap.data().role : null;
+      loadingCard.style.display = "none";
+
+      if (role !== "admin") { deniedCard.style.display = "block"; return; }
+
+      adminCard.style.display = "block";
+      await loadInstitutions();
+    } catch (err) {
+      console.error(err);
+      loadingCard.style.display = "none";
+      deniedCard.style.display = "block";
+    }
+  });
+
+  async function loadInstitutions() {
+    instListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">Loading...</p>';
+    try {
+      const snaps = await getDocs(collection(db, "institutions"));
+      if (snaps.empty) {
+        instListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">No institutions yet — add one below.</p>';
+        return;
+      }
+      instListEl.innerHTML = "";
+      snaps.forEach((snap) => {
+        const data = snap.data();
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = `
+          <div>
+            <div class="row-main">${escapeHtml(data.name || snap.id)}<span class="badge ${data.active ? 'active' : 'inactive'}">${data.active ? 'Active' : 'Inactive'}</span></div>
+            <div class="row-sub">Code: ${escapeHtml(data.code || snap.id)}</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" data-toggle="${snap.id}" data-active="${data.active ? 'true' : 'false'}">${data.active ? 'Deactivate' : 'Activate'}</button>
+            <a href="admin-institution.html?inst=${encodeURIComponent(snap.id)}">Services</a>
+          </div>
+        `;
+        instListEl.appendChild(row);
+      });
+
+      instListEl.querySelectorAll("[data-toggle]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-toggle");
+          const isActive = btn.getAttribute("data-active") === "true";
+          try {
+            await updateDoc(doc(db, "institutions", id), { active: !isActive });
+            await loadInstitutions();
+          } catch (err) {
+            console.error(err);
+            alert("Couldn't update — please try again.");
+          }
+        });
+      });
+    } catch (err) {
+      console.error(err);
+      instListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">Couldn\'t load institutions.</p>';
+    }
+  }
+
+  document.getElementById("addInstForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("instName").value.trim();
+    const code = document.getElementById("instCode").value.trim().toLowerCase().replace(/\s+/g, "-");
+    const active = document.getElementById("instActive").checked;
+    const msgEl = document.getElementById("addInstMessage");
+    const btn = document.getElementById("addInstSubmit");
+
+    msgEl.className = "message";
+    btn.disabled = true; btn.textContent = "Adding...";
+
+    try {
+      await setDoc(doc(db, "institutions", code), { name, code, active });
+      document.getElementById("addInstForm").reset();
+      document.getElementById("instActive").checked = true;
+      await loadInstitutions();
+      msgEl.textContent = "Institution added.";
+      msgEl.className = "message show success";
+    } catch (err) {
+      console.error(err);
+      msgEl.textContent = "Couldn't add institution — please try again.";
+      msgEl.className = "message show error";
+    } finally {
+      btn.disabled = false; btn.textContent = "Add Institution";
+    }
+  });
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  document.getElementById("signOutBtn").addEventListener("click", async () => {
+    await signOut(auth);
+    window.location.href = "auth.html";
+  });
+</script>
+
+</body>
+</html>

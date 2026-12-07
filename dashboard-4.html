@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body { align-items: flex-start; padding-top: 32px; padding-bottom: 32px; }
+  .page-wrap { max-width: 640px; width: 100%; margin: 0 auto; display: grid; gap: 20px; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+
+  .service-card {
+    background: var(--card-bg); border: 1px solid var(--line); border-radius: 18px;
+    padding: 28px; box-shadow: 0 10px 30px rgba(11,31,58,0.08);
+  }
+  .service-name { font-size: 1.3rem; }
+  .service-tagline { color: var(--gold); font-weight: 700; font-size: 0.9rem; margin: 2px 0 10px; }
+  .service-desc { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 18px; }
+
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+  .chip {
+    background: var(--cream); border: 1px solid var(--line); border-radius: 999px;
+    padding: 6px 14px; font-family: 'Baloo 2', sans-serif; font-weight: 600; font-size: 0.85rem; color: var(--navy);
+  }
+
+  .mini-list { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 8px; }
+  .mini-list li { display: flex; gap: 10px; align-items: flex-start; font-size: 0.92rem; color: var(--ink); }
+  .mini-list .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); flex-shrink: 0; margin-top: 7px; }
+
+  .section-label { font-family: 'Baloo 2', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--navy); margin-bottom: 8px; }
+
+  .fee-box {
+    background: var(--cream); border-radius: 12px; padding: 16px; text-align: center; margin-bottom: 16px;
+  }
+  .fee-box .amount { font-family: 'Baloo 2', sans-serif; font-size: 1.5rem; color: var(--navy); }
+
+  .start-note {
+    font-size: 0.88rem; color: var(--ink-soft); font-style: italic; text-align: center; margin-bottom: 18px;
+  }
+
+  .empty-state { text-align: center; color: var(--ink-soft); padding: 20px 0; }
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <div class="card" style="max-width: none;">
+    <div class="top-row">
+      <div class="brand-row" style="margin-bottom:0;">
+        <div class="logo-badge">
+          <svg width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M32 14 L58 24 L32 34 L6 24 Z" fill="#f8f6ef"/>
+            <circle cx="54" cy="24" r="4" fill="#c89b2c"/>
+          </svg>
+        </div>
+        <div class="brand-text">80's Online <span>Science Tutorial</span></div>
+      </div>
+      <button class="btn-outline" id="signOutBtn" type="button" style="width:auto; padding:8px 16px; font-size:0.85rem;">Sign Out</button>
+    </div>
+
+    <h2 style="font-size:1.2rem; margin:16px 0 14px;">Welcome, <span id="firstName">...</span> 🎉</h2>
+
+    <div class="profile-row"><span>Level</span><b id="userLevel">—</b></div>
+    <div class="profile-row"><span>Department</span><b id="userDept">—</b></div>
+    <div class="profile-row"><span>Institution</span><b id="userInst">—</b></div>
+  </div>
+
+  <p class="hint" id="pendingNote" style="display:none;"></p>
+
+  <div id="servicesContainer"></div>
+
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, collection, query, where, getDocs
+  } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  // Note: testimonials are fetched per-service inside renderService() below.
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const servicesContainer = document.getElementById("servicesContainer");
+  const pendingNote = document.getElementById("pendingNote");
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      window.location.href = "auth.html";
+      return;
+    }
+
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      if (!snap.exists() || !snap.data().name) {
+        window.location.href = "onboarding.html";
+        return;
+      }
+      const data = snap.data();
+      document.getElementById("firstName").textContent = data.name.split(" ")[0];
+      document.getElementById("userLevel").textContent = data.level || "—";
+      document.getElementById("userDept").textContent = data.department || "—";
+
+      if (data.institutionId) {
+        document.getElementById("userInst").textContent = data.institutionName || "—";
+        await loadServices(data.institutionId);
+      } else if (data.institutionRequested) {
+        document.getElementById("userInst").textContent = data.institutionRequested + " (requested)";
+        pendingNote.textContent = "We don't have your institution set up yet — we'll notify you once it's ready.";
+        pendingNote.style.display = "block";
+      } else {
+        window.location.href = "institution-select.html";
+        return;
+      }
+    } catch (err) {
+      console.error(err);
+    }
+  });
+
+  async function loadServices(institutionId) {
+    try {
+      const q = query(
+        collection(db, "institutions", institutionId, "services"),
+        where("active", "==", true)
+      );
+      const snaps = await getDocs(q);
+
+      if (snaps.empty) {
+        servicesContainer.innerHTML = '<div class="card empty-state" style="max-width:none;">No tutorials are set up for your institution yet — check back soon.</div>';
+        return;
+      }
+
+      for (const snap of snaps.docs) {
+        const card = renderService(snap.data());
+        servicesContainer.appendChild(card);
+        await loadTestimonials(institutionId, snap.id, card);
+      }
+    } catch (err) {
+      console.error(err);
+      servicesContainer.innerHTML = '<div class="card empty-state" style="max-width:none;">Couldn\'t load your tutorials — please check your connection and try again.</div>';
+    }
+  }
+
+  function renderService(s) {
+    const card = document.createElement("div");
+    card.className = "service-card";
+
+    const courses = Array.isArray(s.courses) ? s.courses : [];
+    const features = Array.isArray(s.features) ? s.features : [];
+    const timetable = Array.isArray(s.timetable) ? s.timetable : [];
+
+    const waNumber = (s.whatsappNumber || "").replace(/\D/g, "");
+    const waMessage = encodeURIComponent(s.messageTemplate || "Hello, I'd like to register.");
+    const waLink = waNumber ? `https://wa.me/${waNumber}?text=${waMessage}` : "#";
+
+    card.innerHTML = `
+      <h3 class="service-name">${escapeHtml(s.name || "Tutorial Service")}</h3>
+      ${s.tagline ? `<div class="service-tagline">${escapeHtml(s.tagline)}</div>` : ""}
+      ${s.description ? `<p class="service-desc">${escapeHtml(s.description)}</p>` : ""}
+
+      ${courses.length ? `
+        <div class="section-label">Courses</div>
+        <div class="chip-row">${courses.map(c => `<span class="chip">${escapeHtml(c)}</span>`).join("")}</div>
+      ` : ""}
+
+      ${features.length ? `
+        <div class="section-label">What's included</div>
+        <ul class="mini-list">${features.map(f => `<li><span class="dot"></span>${escapeHtml(f)}</li>`).join("")}</ul>
+      ` : ""}
+
+      ${timetable.length ? `
+        <div class="section-label">Timetable</div>
+        <ul class="mini-list">${timetable.map(t => `<li><span class="dot"></span>${escapeHtml(t)}</li>`).join("")}</ul>
+      ` : ""}
+
+      ${s.fee ? `
+        <div class="fee-box">
+          <div style="font-size:0.85rem; color:var(--ink-soft);">Monthly Fee</div>
+          <div class="amount">${escapeHtml(s.fee)}</div>
+        </div>
+      ` : ""}
+
+      ${s.startNote ? `<div class="start-note">${escapeHtml(s.startNote)}</div>` : ""}
+
+      <a class="btn-primary" style="display:block; text-align:center; text-decoration:none;" href="${waLink}" target="_blank" rel="noopener">Register on WhatsApp</a>
+    `;
+    return card;
+  }
+
+  async function loadTestimonials(institutionId, serviceId, card) {
+    try {
+      const q = query(
+        collection(db, "institutions", institutionId, "services", serviceId, "testimonials"),
+        where("approved", "==", true)
+      );
+      const snaps = await getDocs(q);
+      if (snaps.empty) return;
+
+      const wrap = document.createElement("div");
+      wrap.innerHTML = `<div class="section-label" style="margin-top:4px;">What students are saying</div>`;
+      snaps.forEach((snap) => {
+        const t = snap.data();
+        const item = document.createElement("div");
+        item.style.cssText = "background:var(--cream); border-radius:10px; padding:12px 14px; margin-bottom:10px; font-size:0.9rem;";
+        item.innerHTML = `
+          <div style="font-style:italic; color:var(--ink);">"${escapeHtml(t.quote || "")}"</div>
+          <div style="margin-top:6px; font-weight:700; color:var(--navy); font-size:0.82rem;">
+            ${escapeHtml(t.studentName || "")}${t.levelOrDept ? " — " + escapeHtml(t.levelOrDept) : ""}
+          </div>
+        `;
+        wrap.appendChild(item);
+      });
+      card.appendChild(wrap);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  document.getElementById("signOutBtn").addEventListener("click", async () => {
+    await signOut(auth);
+    window.location.href = "auth.html";
+  });
+</script>
+
+</body>
+</html>

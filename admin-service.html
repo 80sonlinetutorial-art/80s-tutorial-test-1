@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin: Edit Service — 80's Online Tutorials</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style> body { align-items: flex-start; padding-top: 32px; } </style>
+</head>
+<body>
+
+<div class="card" id="loadingCard" style="max-width:560px;">
+  <p class="hint" style="margin-top:0;">Checking access...</p>
+</div>
+
+<div class="card" id="deniedCard" style="display:none; max-width:420px; text-align:center;">
+  <h2 style="font-size:1.1rem; margin-bottom:10px;">🚫 Access denied</h2>
+  <p class="hint" style="margin-top:0; margin-bottom:20px;">This account doesn't have admin access.</p>
+  <a class="btn-outline" href="dashboard.html" style="display:block; text-decoration:none; text-align:center;">Go to your dashboard</a>
+</div>
+
+<div class="card" id="editCard" style="display:none; max-width:560px;">
+  <a class="back-link" href="#" id="backLink">‹ Back to services</a>
+  <h2 style="font-size:1.15rem; margin:14px 0 18px;">Edit Service</h2>
+
+  <form id="serviceForm">
+    <div class="field-check">
+      <input type="checkbox" id="f_active">
+      <label for="f_active">Active (visible to students)</label>
+    </div>
+
+    <div class="field"><label for="f_name">Name</label><input type="text" id="f_name"></div>
+    <div class="field"><label for="f_tagline">Tagline</label><input type="text" id="f_tagline"></div>
+    <div class="field"><label for="f_description">Description</label><textarea id="f_description"></textarea></div>
+    <div class="field"><label for="f_fee">Fee (shown as text, e.g. "₦5,000 / month")</label><input type="text" id="f_fee"></div>
+    <div class="field"><label for="f_whatsapp">WhatsApp number (digits only, with country code, no +)</label><input type="text" id="f_whatsapp" placeholder="2348100020269"></div>
+    <div class="field"><label for="f_message">Pre-filled WhatsApp message</label><textarea id="f_message"></textarea></div>
+    <div class="field"><label for="f_startnote">Start note</label><input type="text" id="f_startnote"></div>
+
+    <div class="field">
+      <label for="f_courses">Courses — one per line</label>
+      <textarea id="f_courses" placeholder="CHM101&#10;MTH101&#10;PHY101"></textarea>
+    </div>
+    <div class="field">
+      <label for="f_features">Features — one per line</label>
+      <textarea id="f_features" placeholder="3 Intensive Months of Preparation&#10;4hrs of Intensive Teaching per Day"></textarea>
+    </div>
+    <div class="field">
+      <label for="f_timetable">Timetable — one line per day</label>
+      <textarea id="f_timetable" placeholder="Monday: 7-9pm MTH101, 9-11pm GST111"></textarea>
+    </div>
+
+    <button class="btn-primary" type="submit" id="saveSubmit">Save Changes</button>
+    <div class="message" id="saveMessage"></div>
+  </form>
+
+  <hr class="section-divider">
+  <button class="btn-outline" id="deleteBtn" type="button" style="border-color:var(--red); color:var(--red);">Delete This Service</button>
+</div>
+
+<div class="card" id="testimonialsCard" style="display:none; max-width:560px; margin-top:20px;">
+  <h2 style="font-size:1.05rem; margin-bottom:14px;">Testimonials</h2>
+  <div id="testimonialsListEl"></div>
+
+  <hr class="section-divider">
+
+  <h3 style="font-size:0.98rem; margin-bottom:14px;">Add a testimonial</h3>
+  <form id="addTestimonialForm">
+    <div class="field"><label for="t_name">Student name</label><input type="text" id="t_name" required></div>
+    <div class="field"><label for="t_detail">Department / Level (optional)</label><input type="text" id="t_detail"></div>
+    <div class="field"><label for="t_quote">Quote</label><textarea id="t_quote" required></textarea></div>
+    <div class="field-check">
+      <input type="checkbox" id="t_approved">
+      <label for="t_approved">Approved (visible to students right away)</label>
+    </div>
+    <button class="btn-primary" type="submit" id="addTestimonialSubmit">Add Testimonial</button>
+    <div class="message" id="addTestimonialMessage"></div>
+  </form>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-auth.js";
+  import {
+    getFirestore, doc, getDoc, updateDoc, deleteDoc,
+    collection, addDoc, getDocs, serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/13.1.0/firebase-firestore.js";
+  import { firebaseConfig } from "./firebase-config.js";
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const params = new URLSearchParams(window.location.search);
+  const instId = params.get("inst");
+  const serviceId = params.get("service");
+
+  const loadingCard = document.getElementById("loadingCard");
+  const deniedCard = document.getElementById("deniedCard");
+  const editCard = document.getElementById("editCard");
+  const testimonialsCard = document.getElementById("testimonialsCard");
+
+  if (!instId || !serviceId) {
+    window.location.href = "admin.html";
+  }
+  document.getElementById("backLink").href = `admin-institution.html?inst=${encodeURIComponent(instId)}`;
+
+  const serviceRef = doc(db, "institutions", instId, "services", serviceId);
+
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) { window.location.href = "auth.html"; return; }
+
+    try {
+      const snap = await getDoc(doc(db, "users", user.uid));
+      const role = snap.exists() ? snap.data().role : null;
+      loadingCard.style.display = "none";
+
+      if (role !== "admin") { deniedCard.style.display = "block"; return; }
+
+      editCard.style.display = "block";
+      testimonialsCard.style.display = "block";
+      await loadService();
+      await loadTestimonials();
+    } catch (err) {
+      console.error(err);
+      loadingCard.style.display = "none";
+      deniedCard.style.display = "block";
+    }
+  });
+
+  async function loadService() {
+    const snap = await getDoc(serviceRef);
+    if (!snap.exists()) {
+      alert("Service not found.");
+      window.location.href = `admin-institution.html?inst=${encodeURIComponent(instId)}`;
+      return;
+    }
+    const d = snap.data();
+    document.getElementById("f_active").checked = !!d.active;
+    document.getElementById("f_name").value = d.name || "";
+    document.getElementById("f_tagline").value = d.tagline || "";
+    document.getElementById("f_description").value = d.description || "";
+    document.getElementById("f_fee").value = d.fee || "";
+    document.getElementById("f_whatsapp").value = d.whatsappNumber || "";
+    document.getElementById("f_message").value = d.messageTemplate || "";
+    document.getElementById("f_startnote").value = d.startNote || "";
+    document.getElementById("f_courses").value = (d.courses || []).join("\n");
+    document.getElementById("f_features").value = (d.features || []).join("\n");
+    document.getElementById("f_timetable").value = (d.timetable || []).join("\n");
+  }
+
+  function linesToArray(text) {
+    return text.split("\n").map(s => s.trim()).filter(Boolean);
+  }
+
+  document.getElementById("serviceForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msgEl = document.getElementById("saveMessage");
+    const btn = document.getElementById("saveSubmit");
+    msgEl.className = "message";
+    btn.disabled = true; btn.textContent = "Saving...";
+
+    try {
+      await updateDoc(serviceRef, {
+        active: document.getElementById("f_active").checked,
+        name: document.getElementById("f_name").value.trim(),
+        tagline: document.getElementById("f_tagline").value.trim(),
+        description: document.getElementById("f_description").value.trim(),
+        fee: document.getElementById("f_fee").value.trim(),
+        whatsappNumber: document.getElementById("f_whatsapp").value.trim(),
+        messageTemplate: document.getElementById("f_message").value.trim(),
+        startNote: document.getElementById("f_startnote").value.trim(),
+        courses: linesToArray(document.getElementById("f_courses").value),
+        features: linesToArray(document.getElementById("f_features").value),
+        timetable: linesToArray(document.getElementById("f_timetable").value)
+      });
+      msgEl.textContent = "Saved — students will see this immediately.";
+      msgEl.className = "message show success";
+    } catch (err) {
+      console.error(err);
+      msgEl.textContent = "Couldn't save — please try again.";
+      msgEl.className = "message show error";
+    } finally {
+      btn.disabled = false; btn.textContent = "Save Changes";
+    }
+  });
+
+  document.getElementById("deleteBtn").addEventListener("click", async () => {
+    if (!confirm("Delete this service permanently? This can't be undone.")) return;
+    try {
+      await deleteDoc(serviceRef);
+      window.location.href = `admin-institution.html?inst=${encodeURIComponent(instId)}`;
+    } catch (err) {
+      console.error(err);
+      alert("Couldn't delete — please try again.");
+    }
+  });
+
+  // ---- Testimonials ----
+  const testimonialsCol = collection(serviceRef, "testimonials");
+  const testimonialsListEl = document.getElementById("testimonialsListEl");
+
+  async function loadTestimonials() {
+    testimonialsListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">Loading...</p>';
+    try {
+      const snaps = await getDocs(testimonialsCol);
+      if (snaps.empty) {
+        testimonialsListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">No testimonials yet.</p>';
+        return;
+      }
+      testimonialsListEl.innerHTML = "";
+      snaps.forEach((snap) => {
+        const d = snap.data();
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.style.alignItems = "flex-start";
+        row.innerHTML = `
+          <div>
+            <div class="row-main">${escapeHtml(d.studentName || "—")}<span class="badge ${d.approved ? 'active' : 'inactive'}">${d.approved ? 'Approved' : 'Pending'}</span></div>
+            <div class="row-sub">${escapeHtml(d.levelOrDept || "")}</div>
+            <div class="row-sub" style="margin-top:6px; font-style:italic;">"${escapeHtml(d.quote || "")}"</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" data-approve="${snap.id}" data-current="${d.approved ? 'true' : 'false'}">${d.approved ? 'Unapprove' : 'Approve'}</button>
+            <button type="button" class="danger" data-delete="${snap.id}">Delete</button>
+          </div>
+        `;
+        testimonialsListEl.appendChild(row);
+      });
+
+      testimonialsListEl.querySelectorAll("[data-approve]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-approve");
+          const current = btn.getAttribute("data-current") === "true";
+          try {
+            await updateDoc(doc(testimonialsCol, id), { approved: !current });
+            await loadTestimonials();
+          } catch (err) {
+            console.error(err);
+            alert("Couldn't update — please try again.");
+          }
+        });
+      });
+      testimonialsListEl.querySelectorAll("[data-delete]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!confirm("Delete this testimonial?")) return;
+          try {
+            await deleteDoc(doc(testimonialsCol, btn.getAttribute("data-delete")));
+            await loadTestimonials();
+          } catch (err) {
+            console.error(err);
+            alert("Couldn't delete — please try again.");
+          }
+        });
+      });
+    } catch (err) {
+      console.error(err);
+      testimonialsListEl.innerHTML = '<p class="hint" style="margin:0 0 16px;">Couldn\'t load testimonials.</p>';
+    }
+  }
+
+  document.getElementById("addTestimonialForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const msgEl = document.getElementById("addTestimonialMessage");
+    const btn = document.getElementById("addTestimonialSubmit");
+    msgEl.className = "message";
+    btn.disabled = true; btn.textContent = "Adding...";
+
+    try {
+      await addDoc(testimonialsCol, {
+        studentName: document.getElementById("t_name").value.trim(),
+        levelOrDept: document.getElementById("t_detail").value.trim(),
+        quote: document.getElementById("t_quote").value.trim(),
+        approved: document.getElementById("t_approved").checked,
+        createdAt: serverTimestamp()
+      });
+      document.getElementById("addTestimonialForm").reset();
+      await loadTestimonials();
+      msgEl.textContent = "Testimonial added.";
+      msgEl.className = "message show success";
+    } catch (err) {
+      console.error(err);
+      msgEl.textContent = "Couldn't add testimonial — please try again.";
+      msgEl.className = "message show error";
+    } finally {
+      btn.disabled = false; btn.textContent = "Add Testimonial";
+    }
+  });
+
+  function escapeHtml(str) {
+    const div = document.createElement("div");
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>
